@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>NEW HOTEL — Hotel Ordering & Billing</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand" id="brand">NEW HOTEL</div>
+    <div class="top-actions">
+      <div class="location">CART</div>
+      <button id="cartToggle" class="cart-btn" aria-label="Open cart">🛒 <span id="cartCount">0</span></button>
+    </div>
+   <div class="search-area">
+  <input id="search" placeholder="Search dishes, categories or restaurants..." />
+  <button id="searchBtn" aria-label="Search">SEARCH</button>
+</div>
+  </header>
+
+    <!-- User Login Modal -->
+    <div id="loginModal" class="menu-modal" role="dialog" aria-modal="true" style="display:flex;align-items:center;justify-content:center;">
+      <div class="menu-panel" style="max-width:400px;margin:auto;">
+        <div class="menu-header">
+          <h2>Sign In or Register</h2>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:14px;">
+          <button id="googleLoginBtn" class="primary" style="background:#fff;color:#222;border:1.5px solid #4285f4;display:flex;align-items:center;justify-content:center;gap:8px;">
+            <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="Google" style="width:20px;height:20px;"> Continue with Google
+          </button>
+          <div style="text-align:center;font-size:0.95em;color:#888;">or</div>
+          <form id="phoneEmailForm" style="display:flex;flex-direction:column;gap:10px;">
+            <input type="text" id="phoneOrEmail" placeholder="Phone number or Email" required style="padding:10px;border-radius:8px;border:1px solid #ccc;">
+            <button type="submit" class="primary">Continue</button>
+          </form>
+          <form id="otpForm" style="display:none;flex-direction:column;gap:10px;">
+            <input type="text" id="otpInput" placeholder="Enter OTP" required style="padding:10px;border-radius:8px;border:1px solid #ccc;">
+            <button type="submit" class="primary">Verify OTP</button>
+          </form>
+          <form id="registerForm" style="display:none;flex-direction:column;gap:10px;">
+            <input type="text" id="registerUsername" placeholder="Choose a username" required style="padding:10px;border-radius:8px;border:1px solid #ccc;">
+            <input type="password" id="registerPwd1" placeholder="Create password" required style="padding:10px;border-radius:8px;border:1px solid #ccc;">
+            <input type="password" id="registerPwd2" placeholder="Confirm password" required style="padding:10px;border-radius:8px;border:1px solid #ccc;">
+            <button type="submit" class="primary">Register</button>
+          </form>
+          <div id="loginError" style="color:#d32f2f;font-size:0.95em;display:none"></div>
+        </div>
+      </div>
+    </div>
+  <main class="container">
+    <aside class="left-column">
+<section class="categories">
+  <h3>Filters</h3>
+  <div class="cat-grid" id="categories">
+    <!-- Categories will be dynamically rendered -->
+  
+  <!-- Payment modal (static markup) - JS can show/hide / use runtime modal instead -->
+  <div id="paymentModalStatic" class="menu-modal hidden" role="dialog" aria-modal="true">
+    <div class="menu-panel">
+      <div class="menu-header">
+        <h2>Select Payment Method</h2>
+        <button id="closePaymentModalStatic">✖</button>
+      </div>
+      <div id="paymentOptionsStatic" class="payment-options">
+        <div class="payment-method" role="button" tabindex="0" onclick="processPayment && processPayment('gpay')">
+          <h3>GPay (UPI)</h3>
+          <p>Pay instantly with UPI / GPay.</p>
+        </div>
+        <div class="payment-method" role="button" tabindex="0" onclick="processPayment && processPayment('store')">
+          <h3>Pay in Store</h3>
+          <p>Customer will pay at the store / counter.</p>
+        </div>
+      </div>
+      <div class="payment-footer">
+        <button id="cancelPaymentStatic" class="btn-small">Cancel</button>
+      </div>
+    </div>
+  </div>
+  </div>
+</section>
+      
+<section class="categories">
+  <div class="cat-grid" id="categories">
+    <!-- Categories will be dynamically rendered -->
+  </div>
+</section>
+
+    </aside>
+
+    <section class="content">
+      <div class="hero">
+        <h1>Order from Hotel Menu</h1>
+  <!-- Admin panel (static placeholder) - JS can build a runtime admin view or use this area -->
+  <div id="adminPanelStatic" class="menu-modal hidden" role="dialog" aria-modal="true">
+    <div class="menu-panel">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+        <h3 style="margin:0">Admin — Menu Editor</h3>
+        <button id="closeAdminStatic">✖</button>
+      </div>
+      <div id="adminPaymentsStatic" style="max-height:60vh;overflow:auto;padding-right:6px">
+        <!-- Menu editor content will be dynamically rendered here -->
+        <div class="admin-entry payment-method">
+          <div>
+            <div style="font-weight:700">pay_SAMPLEID — 2026-01-13, 12:00:00</div>
+            <div style="color:var(--muted);font-size:0.9rem">Method: gpay • Items: 3</div>
+          </div>
+          <div style="text-align:right">
+            <div style="font-weight:800">₹999</div>
+            <div style="margin-top:8px">
+              <button class="adminView btn-small">View</button>
+              <button class="adminDelete btn-small">Delete</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <button id="openMenuEditor" class="admin-command">Edit Menu Photos</button>
+    </div>
+  </div>
+        <p>Fast billing • Local delivery • Contactless service</p>
+      </div>
+
+      <section id="restaurants" class="restaurant-grid" aria-live="polite">
+        <!-- restaurants rendered here -->
+      </section>
+    </section>
+
+    <aside class="cart-sidebar hidden" id="cartSidebar">
+      <div class="cart-header">
+        <h3>Your Cart</h3>
+        <button id="closeCart">✖</button>
+      </div>
+      <div id="cartItems" class="cart-items">
+        <!-- items -->
+      </div>
+      <div class="cart-footer">
+        <div class="totals">
+          <div>Subtotal: <span id="subtotal">₹0</span></div>
+          <div>Tax (5%): <span id="tax">₹0</span></div>
+          <div class="grand">Total: <span id="total">₹0</span></div>
+        </div>
+        <button id="checkoutBtn" class="primary">Checkout & Print Invoice</button>
+     <!-- Payment Modal -->
+<div id="paymentModal" class="menu-modal hidden" role="dialog" aria-modal="true">
+  <div class="menu-panel">
+    <div class="menu-header">
+      <h2>Select Payment Method</h2>
+      <button id="closePaymentModal">✖</button>
+    </div>
+    <div id="paymentOptions" class="payment-options">
+      <div class="payment-method">
+        <h3>UPI QR Code</h3>
+        <p>Scan the QR code below to pay:</p>
+        <img src="assets/upi-qr-code-example.png" alt="UPI QR Code" class="qr-code">
+      </div>
+      <div class="payment-method">
+        <h3>Net Banking</h3>
+        <p>Pay via your bank account:</p>
+        <button class="netbank-button" id="netbankingBtn">Proceed to Net Banking</button>
+      </div>
+    </div>
+    <div class="payment-footer">
+      <button id="confirmPaymentBtn" class="primary">Confirm Payment</button>
+    </div>
+  </div>
+</div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Menu modal -->
+  <div id="menuModal" class="menu-modal hidden" role="dialog" aria-modal="true">
+    <div class="menu-panel">
+      <div class="menu-header">
+        <h2 id="menuTitle">Menu</h2>
+        <button id="closeMenu">✖</button>
+      </div>
+      <div id="menuList" class="menu-list">
+        <!-- menu items here -->
+        <div class="menu-item">
+          <div style="display:flex;align-items:center">
+            <div style="width:58px;height:58px;background:#f5f5f5;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:700">A</div>
+            <div class="info">
+              <div class="name">Sample Dish <span style="color:green">●</span></div>
+              <div class="price">₹100 • Sample description</div>
+            </div>
+          </div>
+          <div>
+            <button class="add-btn">Add</button>
+            <!-- Edit Photo button will be dynamically added in admin mode -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Audio hooks (replace files in assets/sfx/) -->
+  <audio id="sfxClick" src="assets/sfx/click.mp3" preload="auto"></audio>
+  <audio id="sfxAdd" src="assets/sfx/add.mp3" preload="auto"></audio>
+  <audio id="sfxSuccess" src="assets/sfx/success.mp3" preload="auto"></audio>
+
+  <!-- Runtime admin control (hidden by default). JS will toggle visibility with Ctrl+Shift+Z -->
+  <button id="adminControlBtn" class="hidden" title="Admin: Payment History" aria-hidden="true">Admin</button>
+
+  <!-- In-page print container used by scripts to render invoice before calling print() -->
+  <div id="printInvoice" class="hidden" aria-hidden="true"></div>
+
+  <!-- Photo editor modal for admin (open from menu editor) -->
+  <div id="photoEditorModal" class="menu-modal hidden" role="dialog" aria-modal="true" aria-labelledby="photoEditorTitle">
+    <div class="photo-editor-panel">
+      <div class="menu-header">
+        <h3 id="photoEditorTitle">Edit Photo</h3>
+        <button id="photoEditorClose">✖</button>
+      </div>
+      <div class="photo-editor-body">
+        <img id="photoPreviewImg" src="" alt="Preview of selected image" />
+        <input id="photoFileInput" type="file" accept="image/*" class="hidden" aria-label="Choose image file" />
+        <div class="photo-editor-actions">
+          <button id="photoChooseBtn" class="add-photo-btn">Choose File</button>
+          <button id="photoSaveBtn" class="add-photo-btn">Save</button>
+          <button id="photoRemoveBtn" class="remove-photo-btn">Remove</button>
+          <button id="photoCancelBtn" class="btn-small">Cancel</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="scripts.js"></script>
+</body>
+</html>

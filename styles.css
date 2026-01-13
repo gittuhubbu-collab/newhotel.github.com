@@ -1,0 +1,289 @@
+/* ULTRA VISIBLE ADMIN PAYMENT HISTORY ROW STYLE */
+body.admin-mode .admin-panel .admin-entry.payment-method {
+  background: #ff0000 !important;   /* PURE RED background */
+  color: #fff !important;           /* WHITE text for max contrast */
+  border: 5px dashed #000 !important; /* THICK BLACK DASHED BORDER */
+  border-radius: 20px !important;
+  font-size: 1.5em !important;
+  font-weight: 900 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 2px !important;
+  box-shadow: 0 0 40px 10px #ff0000, 0 0 10px 2px #fff;
+  animation: ultraVisibleFlash 0.7s infinite alternate;
+}
+@keyframes ultraVisibleFlash {
+  from { filter: brightness(1.2) drop-shadow(0 0 10px #fff); }
+  to { filter: brightness(2) drop-shadow(0 0 30px #fff); }
+}
+/* STRONG VISIBLE ADMIN PAYMENT HISTORY ROW STYLE */
+body.admin-mode .admin-panel .admin-entry.payment-method {
+  background: #ffeb3b !important;   /* Bright yellow background for visibility */
+  color: #000 !important;           /* Black text for contrast */
+  border: 3px solid #f44336;        /* Bright red border for high visibility */
+  border-radius: 12px;
+  font-weight: bold;
+  box-shadow: 0 4px 24px rgba(244, 67, 54, 0.18);
+  transition: box-shadow 0.18s, border-color 0.18s;
+}
+body.admin-mode .admin-panel .admin-entry.payment-method:hover {
+  box-shadow: 0 8px 32px rgba(244, 67, 54, 0.28);
+  border-color: #d50000;
+}
+/* Enhanced admin payment history row style (admin mode only) */
+body.admin-mode .admin-panel .admin-entry.payment-method {
+  background: #fffbe7 !important;
+  color: #000 !important;
+  border: 2px solid #ffe066;
+  border-radius: 10px;
+  box-shadow: 0 2px 12px rgba(255, 224, 102, 0.12);
+  transition: box-shadow 0.18s, border-color 0.18s;
+}
+body.admin-mode .admin-panel .admin-entry.payment-method:hover {
+  box-shadow: 0 4px 24px rgba(255, 224, 102, 0.22);
+  border-color: #ffd700;
+}
+:root{
+  --accent:#6c4bff; /* violet / blue accent from image */
+  --bg-start:#e9e9ef; /* light top-left */
+  --bg-mid:#4a33d9; /* purple/blue mid */
+  --bg-end:#030012; /* deep bottom-right */
+  --card:rgba(16,18,25,0.86); /* dark surface */
+  --muted:#6b6b6b; /* original muted variable (kept for minor text) */
+  /* Distinct semantic text colors */
+  --text-primary:#ffffff; /* primary body text (dark) */
+  --text-heading:#ffffff; /* headings (dark) */
+  --text-secondary:#ffffff; /* secondary paragraphs */
+  --text-muted:#ffffff; /* subdued meta text */
+  --text-link:hsl(0, 0%, 100%); /* links */
+  --text-button:#fcfcfc; /* text on dark buttons */
+  --text-accent-contrast:#000000; /* text on accent backgrounds */
+  --text-meta:#000000; /* admin/meta text */
+  /* Scoped text tokens */
+    --text-home-heading:#4e4eb1;
+    --text-home-primary:#ffffff;
+    --text-home-secondary:#ffffff;
+    --text-payments-primary:#000000; /* changed to black */
+    --text-payments-secondary:#f7f7f7; /* changed to black */
+    --admin-payment-bg:#f5f5f5; /* default admin payment background */
+    --admin-payment-text:#ffffff; /* default admin payment text color */
+  --glass: rgba(246, 13, 13, 0.03);
+  --shadow: 0 8px 30px rgba(101, 47, 218, 0.6);
+  color-scheme: dark;
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+*{box-sizing:border-box}
+.body, body{margin:0;background:linear-gradient(135deg,var(--bg-start) 0%, var(--bg-mid) 38%, var(--bg-end) 100%);color:var(--text-primary);min-height:100vh}
+.topbar{display:flex;align-items:center;gap:16px;padding:12px 20px;background:var(--card);box-shadow:var(--shadow);position:sticky;top:0;z-index:40}
+.brand{font-weight:800;color:var(--accent);font-size:1.25rem;letter-spacing:0.5px}
+.search-area{flex:1;display:flex;gap:8px;align-items:center}
+.search-area input{flex:1;padding:10px 12px;border-radius:8px;border:1px solid rgba(255,255,255,0.06);background:transparent;color:var(--text-primary);outline:none;transition:box-shadow .18s}
+.search-area input:focus{box-shadow:0 8px 26px rgba(108,75,255,0.09);border-color:var(--accent)}
+.top-actions{display:flex;gap:12px;align-items:center}
+.cart-btn{background:var(--accent);color:var(--text-accent-contrast);border:none;padding:8px 12px;border-radius:8px;cursor:pointer}
+.container{display:grid;grid-template-columns:260px 1fr 360px;gap:18px;padding:20px;align-items:start}
+.left-column{position:sticky;top:86px;align-self:start}
+.filters{background:var(--card);padding:12px;border-radius:10px;box-shadow:var(--shadow);margin-bottom:12px}
+.pill{border:1px solid rgba(255,255,255,0.04);padding:8px 12px;border-radius:18px;background:transparent;color:var(--text-muted);cursor:pointer;margin-right:8px}
+.pill.active{background:var(--accent);color:var(--text-accent-contrast);border-color:transparent}
+.categories{background:var(--card);padding:12px;border-radius:10px;box-shadow:var(--shadow)}
+.categories + .categories {
+  display: none !important;
+}
+/* Base style for category buttons */
+.cat-item {
+  background: transparent; /* Transparent background */
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(255,255,255,0.04);
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: box-shadow 0.2s ease, background-color 0.2s ease; /* Add smooth hover effect */
+}
+
+/* Highlight active category button */
+.cat-item.active {
+  background-color: var(--accent); /* Accent background for active buttons */
+  color: var(--text-accent-contrast); /* dark text on accent */
+}
+
+/* Add hover effects for better UX */
+.cat-item:hover {
+  background-color: rgba(108,75,255,0.08);
+  box-shadow: 0 2px 8px rgba(76,58,175,0.12);
+}
+
+/* Grid layout for categories */
+.cat-grid {
+  display: flex;
+  flex-wrap: wrap; /* Allow categories to wrap if they overflow container */
+  gap: 8px;
+  margin-top: 8px;
+}
+.hero{background:linear-gradient(90deg,rgba(108,75,255,0.06),transparent);padding:18px;border-radius:12px;margin-bottom:14px}
+.restaurant-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.card{background:var(--card);border-radius:12px;padding:12px;box-shadow:var(--shadow);transition:transform .18s,box-shadow .18s;cursor:pointer;position:relative;overflow:hidden}
+.card:hover{transform:translateY(-6px)}
+.card img{width:100%;height:140px;object-fit:cover;border-radius:8px;margin-bottom:8px}
+.card .meta{display:flex;justify-content:space-between;align-items:center}
+.badge{background:var(--accent);color:var(--text-accent-contrast);padding:6px 8px;border-radius:10px;font-weight:600;font-size:0.85rem}
+.card .desc{color:var(--text-secondary);font-size:0.92rem;margin-top:6px}
+/* Small pill for category badges under each card */
+.categories-badges{margin-top:6px;display:flex;gap:6px;flex-wrap:wrap}
+.category-badge{background:rgba(255,255,255,0.02);color:var(--text-muted);padding:4px 8px;border-radius:8px;font-size:0.78rem}
+.menu-modal{position:fixed;inset:0;display:flex;align-items:center;justify-content:flex-end;background:rgba(10,10,10,0.35);backdrop-filter:blur(4px);z-index:60}
+.menu-panel{width:460px;background:var(--card);height:100%;padding:14px;box-shadow: -10px 0 30px rgba(0,0,0,0.6);animation:slideIn .32s ease-out}
+@keyframes slideIn{from{transform:translateX(12px);opacity:0}to{transform:translateX(0);opacity:1}}
+.menu-header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(255,255,255,0.04);padding-bottom:8px;margin-bottom:12px}
+.menu-list{overflow:auto;height:calc(100% - 68px);padding-right:8px}
+.menu-item{display:flex;justify-content:space-between;align-items:center;padding:10px;border-radius:8px;margin-bottom:8px;transition:transform .12s}
+.menu-item:hover{transform:translateY(-4px)}
+.menu-item .info{flex:1;margin-left:10px}
+.menu-item .name{font-weight:700;color:var(--text-heading)}
+.menu-item .price{color:var(--text-secondary);margin-top:6px}
+.add-btn{background:var(--accent);color:var(--text-accent-contrast);border:none;padding:8px 10px;border-radius:10px;cursor:pointer}
+.cart-sidebar{position:sticky;top:86px;background:var(--card);padding:12px;border-radius:12px;box-shadow:var(--shadow);height:calc(100vh - 120px);display:flex;flex-direction:column}
+.payment-options {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.payment-method {
+  background-color: var(--card);
+  border-radius: 10px;
+  padding: 16px;
+  box-shadow: var(--shadow);
+}
+
+.payment-method h3 {
+  margin-bottom: 10px;
+}
+
+.netbank-button {
+  background-color: var(--accent);
+  color: var(--text-accent-contrast);
+  border: none;
+  padding: 10px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.qr-code {
+  width: 200px;
+  height: auto;
+  margin-top: 10px;
+}
+/* Admin floating button (runtime) */
+#adminControlBtn {
+  position: fixed;
+  right: 14px;
+  top: 14px;
+  z-index: 9999;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #111;
+  color: var(--text-secondary);
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.4);
+}
+#adminControlBtn:focus { outline: 3px solid rgba(108,75,255,0.18); }
+
+/* Admin panel styles */
+.admin-panel { width: 760px; max-width: 96%; padding: 12px; border-radius: 10px; }
+.admin-entry { display:flex;justify-content:space-between;align-items:center;padding:10px;border-radius:8px;background:var(--card);border:1px solid rgba(255,255,255,0.04);margin-bottom:8px }
+.admin-entry .meta { display:flex;flex-direction:column;gap:4px }
+.admin-actions { display:flex;gap:8px;align-items:center }
+.admin-actions button { padding:6px 8px;border-radius:8px;border:none;background:#552bc8;color:var(--text-accent-contrast);cursor:pointer }
+
+/* Payment method button styles (runtime and static) */
+.payment-method { display:block; cursor:pointer; transition:transform .12s, box-shadow .12s }
+.payment-method:hover { transform:translateY(-4px); box-shadow:0 8px 24px rgba(76,58,175,0.06) }
+.payment-method h3 { margin:0 0 6px 0 }
+
+/* Small utility for visually-hidden text (accessibility) */
+.sr-only { position:absolute !important; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0 }
+
+/* Print-friendly invoice tweaks */
+@media print {
+  body * { visibility: hidden; }
+  .invoice, .invoice * { visibility: visible; }
+  .invoice { position: absolute; left: 0; top: 0; width: 100%; }
+}
+.hidden{display:none}
+.cart-header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(255,255,255,0.04);padding-bottom:8px}
+.cart-items{flex:1;overflow:auto;padding-top:8px}
+.cart-row{display:flex;justify-content:space-between;align-items:center;padding:8px;border-radius:8px;margin-bottom:8px;background:rgba(255,255,255,0.02)}
+.qty-controls{display:flex;gap:6px;align-items:center}
+.btn-small{padding:6px 8px;border-radius:8px;border:none;background:#000000;color:var(--text-button);cursor:pointer}
+.primary{background:var(--accent);color:var(--text-accent-contrast);border:none;padding:10px 12px;border-radius:10px;cursor:pointer;width:100%}
+.totals{margin-bottom:8px;font-weight:600}
+@media (max-width:1000px){
+  .container{grid-template-columns:1fr; padding:12px}
+  .left-column,.cart-sidebar{display:none}
+  .menu-panel{width:100%}
+}
+
+/* Photo editor modal specific styles */
+.photo-editor-panel{width:420px;background:var(--card);padding:14px;border-radius:10px;box-shadow:var(--shadow);margin:auto}
+.photo-editor-body{display:flex;flex-direction:column;gap:12px;align-items:center;padding-top:8px}
+#photoPreviewImg{width:320px;height:200px;object-fit:cover;border-radius:8px;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.04)}
+.photo-editor-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.photo-editor-panel .menu-header{border-bottom:0;padding-bottom:6px;margin-bottom:8px}
+
+/* Ensure modal centers for photo editor on wider screens */
+#photoEditorModal.menu-modal{justify-content:center}
+
+/* Thumbnail + choose button inside menu modal */
+.thumb{position:relative;overflow:hidden;border-radius:8px;flex:0 0 58px;height:58px;background:rgba(255,255,255,0.02);display:flex;align-items:center;justify-content:center}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb-initial{font-weight:700;color:var(--text-muted);font-size:18px}
+.choose-photo-btn{position:absolute;right:6px;bottom:6px;background:rgba(0,0,0,0.6);color:#fff;border:none;padding:4px 6px;border-radius:6px;cursor:pointer;font-size:12px}
+.choose-photo-btn:hover{background:rgba(0,0,0,0.75)}
+/* Hide choose button unless admin mode is active */
+.choose-photo-btn{display:none}
+body.admin-mode .choose-photo-btn{display:block}
+.choose-photo-btn:focus{outline:2px solid var(--accent);outline-offset:2px}
+/* Search suggestions dropdown */
+#searchSuggestions{position:absolute;left:0;right:0;top:44px;background:var(--card);border:1px solid rgba(255,255,255,0.04);border-radius:8px;box-shadow:var(--shadow);z-index:80;padding:6px;max-height:320px;overflow:auto}
+.suggestion-row{display:flex;gap:8px;align-items:center;padding:8px;border-radius:6px;cursor:pointer}
+.suggestion-row:hover{background:rgba(0,0,0,0.02)}
+.s-thumb{width:48px;height:40px;border-radius:6px;flex:0 0 48px;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,0.02);overflow:hidden}
+.s-thumb img{width:100%;height:100%;object-fit:cover}
+.s-init{font-weight:700;color:var(--text-heading)}
+.s-meta{display:flex;flex-direction:column}
+.s-name{font-weight:700;color:var(--text-heading)}
+.s-restaurant{font-size:0.85rem;color:var(--text-muted)}
+.suggest-highlight{outline:3px solid rgba(108,75,255,0.14);border-radius:8px}
+
+/* Homepage-specific color scope */
+.hero, .hero * { color: var(--text-home-primary); }
+.hero h1, .hero h2, .hero h3 { color: var(--text-home-heading); }
+.restaurant-grid .card, .restaurant-grid .card * { color: var(--text-home-primary); }
+.restaurant-grid .card .desc { color: var(--text-home-secondary); }
+
+/* Payment-history / admin list color scope */
+.menu-list, .menu-list * { color: var(--text-payments-primary); }
+.admin-panel, .admin-panel * { color: var(--text-payments-primary); }
+.admin-panel .admin-entry {
+  background: var(--admin-payment-bg);
+  color: var(--admin-payment-text);
+}
+.admin-panel .admin-entry.color-option-1 {
+  background: #fb1e06;
+  color: #ff0000;
+}
+.admin-panel .admin-entry.color-option-2 {
+  background: #02bbff;
+  color: #f40000;
+}
+.admin-panel .admin-entry.color-option-3 {
+  background: #0bf90b;
+  color: #fa0000;
+}
+/* Only in admin mode, only admin payment entries */
+body.admin-mode .admin-panel .admin-entry.payment-method {
+  background: var(--admin-payment-bg) !important;
+  color: #000000 !important;
+}
+.admin-entry .meta, .menu-item .price, .cart-row { color: var(--text-payments-secondary); }
